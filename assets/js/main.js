@@ -116,7 +116,27 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // 4. Gallery Lightbox Modal (on galeri.html)
+  // 4. Gallery Category Filter & Lightbox Modal (on galeri.html)
+  const galleryFilterBtns = document.querySelectorAll("[data-gallery-filter]");
+  const galleryCards = document.querySelectorAll("[data-gallery-category]");
+  if (galleryFilterBtns.length && galleryCards.length) {
+    galleryFilterBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const filter = this.getAttribute("data-gallery-filter");
+        galleryFilterBtns.forEach((b) => {
+          b.classList.remove("btn-forest");
+          b.classList.add("btn-outline-forest");
+        });
+        this.classList.remove("btn-outline-forest");
+        this.classList.add("btn-forest");
+        galleryCards.forEach(function (card) {
+          const cat = card.getAttribute("data-gallery-category");
+          card.classList.toggle("d-none", filter !== "all" && cat !== filter);
+        });
+      });
+    });
+  }
+
   const galleryItems = document.querySelectorAll("[data-gallery-src]");
   const galleryModalEl = document.getElementById("galleryModal");
   if (galleryItems.length && galleryModalEl && typeof bootstrap !== "undefined") {
@@ -163,5 +183,58 @@ document.addEventListener("DOMContentLoaded", function () {
 
     window.addEventListener("scroll", updateActiveToc, { passive: true });
     updateActiveToc();
+  }
+
+  // 6. Contact Inquiry Form (on kontak.html)
+  const inquiryForm = document.getElementById("inquiryForm");
+  if (inquiryForm) {
+    inquiryForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const honeypot = document.getElementById("websiteField");
+      if (honeypot && honeypot.value.trim() !== "") return;
+
+      const errorBox = document.getElementById("inquiryAlertError");
+      const successBox = document.getElementById("inquirySuccessBox");
+      const waLink = document.getElementById("inquiryWaLink");
+
+      if (!inquiryForm.checkValidity()) {
+        if (errorBox) errorBox.classList.remove("d-none");
+        if (successBox) successBox.classList.add("d-none");
+        inquiryForm.reportValidity();
+        return;
+      }
+
+      if (errorBox) errorBox.classList.add("d-none");
+
+      const nama = document.getElementById("inqNama").value.trim();
+      const instansi = document.getElementById("inqInstansi").value.trim();
+      const wa = document.getElementById("inqWa").value.trim();
+      const email = document.getElementById("inqEmail").value.trim();
+      const tanggal = document.getElementById("inqTanggal").value;
+      const peserta = document.getElementById("inqPeserta").value;
+      const lokasi = document.getElementById("inqLokasi").value;
+      const paket = document.getElementById("inqPaket").value;
+      const catatan = document.getElementById("inqCatatan").value.trim() || "-";
+
+      const msg =
+        "Halo Admin LokaJatim Outbound, saya mengajukan permintaan penawaran:\n" +
+        "• Nama: " + nama + "\n" +
+        "• Instansi: " + instansi + "\n" +
+        "• No. WA: " + wa + "\n" +
+        "• Email: " + email + "\n" +
+        "• Rencana Tanggal: " + tanggal + "\n" +
+        "• Jumlah Peserta: " + peserta + " orang\n" +
+        "• Lokasi Tujuan: " + lokasi + "\n" +
+        "• Jenis Paket: " + paket + "\n" +
+        "• Catatan: " + catatan;
+
+      if (waLink) {
+        waLink.href = "https://wa.me/6282211221909?text=" + encodeURIComponent(msg);
+      }
+      if (successBox) {
+        successBox.classList.remove("d-none");
+        successBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    });
   }
 });

@@ -923,12 +923,14 @@ section {
 
 .lj-baca-juga {
   background-color: var(--lj-sand-cream);
-  border-left: 4px solid var(--lj-terracotta);
-  border-radius: 0 12px 12px 0;
-  padding: 0.85rem 1.15rem;
-  margin: 1.35rem 0;
+  border: 1px solid rgba(232, 106, 51, 0.28);
+  border-top: 3px solid var(--lj-terracotta);
+  border-radius: 12px;
+  padding: 0.95rem 1.25rem;
+  margin: 1.5rem 0;
   font-size: 0.96rem;
   color: var(--lj-ink);
+  text-align: center;
 }
 
 .lj-baca-juga a {

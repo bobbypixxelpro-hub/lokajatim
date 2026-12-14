@@ -1,0 +1,36 @@
+{
+  "cleanUrls": false,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/outbound-batu-malang.html",
+      "destination": "/outbound-batu-malang-panduan-paket-harga-perusahaan.html",
+      "permanent": true
+    },
+    {
+      "source": "/cara-memilih-vendor-outbound-batu-malang.html",
+      "destination": "/memilih-vendor-outbound-batu-malang-aman.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog-lokasi-outbound.html",
+      "destination": "/blog-lokasi-batu.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog-manfaat-team-building.html",
+      "destination": "/blog-manfaat-teambuilding.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog-tips-memilih-vendor.html",
+      "destination": "/provider-outbound-jawa-timur-terpercaya.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog-destinasi-bromo.html",
+      "destination": "/blog-glamping-bromo.html",
+      "permanent": true
+    }
+  ]
+}
