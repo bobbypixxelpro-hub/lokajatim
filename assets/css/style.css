@@ -260,6 +260,16 @@ section {
   flex-shrink: 0;
 }
 
+.lj-brand-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: contain;
+  flex-shrink: 0;
+  background-color: #fff;
+  box-shadow: 0 4px 12px rgba(11, 59, 44, 0.16);
+}
+
 .lj-navbar .nav-link {
   font-weight: 600;
   color: var(--lj-ink);
