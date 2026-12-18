@@ -229,7 +229,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "• Catatan: " + catatan;
 
       if (waLink) {
-        waLink.href = "https://wa.me/6282211221909?text=" + encodeURIComponent(msg);
+        waLink.href = "https://wa.me/62895637280400?text=" + encodeURIComponent(msg);
       }
       if (successBox) {
         successBox.classList.remove("d-none");
